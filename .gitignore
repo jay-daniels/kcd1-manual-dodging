@@ -1,0 +1,57 @@
+# Local OS and editor files
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Temporary runtime output
+*.log
+*.tmp
+*.bak
+*.cache
+__pycache__/
+*.py[cod]
+
+# Build and dependency directories
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/node_modules/
+**/output/
+**/dist/
+**/build/
+**/Testpakete/
+**/releases/
+*.nupkg
+
+# Generated packages and native build products
+*.zip
+*.pak
+*.fomod
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.dll
+*.asi
+*.exe
+*.pdb
+*.lib
+*.obj
+
+# Local references, game assets, saves and credentials
+/references/
+/local/
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.pem
+*.key
+**/local.settings.json
