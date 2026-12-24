@@ -16,7 +16,7 @@ def find_violations(paths: list[str]) -> list[str]:
     for path in paths:
         parts = path.replace("\\", "/").lower().split("/")
         name = parts[-1]
-        if any(part in GENERATED_DIRS for part in parts[:-1]) or parts[0] in {"references", "local"} or name.endswith(SUFFIXES) or name in SECRET_FILES or (name.startswith(".env") and name != ".env.example"):
+        if any(part in GENERATED_DIRS for part in parts[:-1]) or parts[0] in {"references", "local", "docs", "publishing", "development"} or name.endswith(SUFFIXES) or name in SECRET_FILES or (name.startswith(".env") and name != ".env.example"):
             violations.append(path)
     return sorted(violations)
 

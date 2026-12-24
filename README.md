@@ -12,13 +12,23 @@ Deliberate directional dodging and free backsteps with equipment-dependent behav
 
 ## Requirements and installation
 
-Supports the verified Windows x64 Steam KCD1 1.9.8 build. Both Main and Native downloads are required; the Native installer offers the optional Ultimate ASI Loader and can reuse an existing compatible loader. See [installation](source/INSTALLATION.txt) and the [delivery contract](docs/DELIVERY.md).
+Supports the verified Windows x64 Steam KCD1 1.9.8 build. Both Main and Native downloads are required; the Native installer offers the optional Ultimate ASI Loader and can reuse an existing compatible loader. See [installation instructions](source/INSTALLATION.txt).
 
 Manual Dodging is independent of Faster Combat. Gameplay was tested alongside Faster Combat; other mods overriding the same native hooks, rear dodge data or perk text may conflict. A full standalone installation/runtime retest is pending for the 1.0.0 candidate.
 
-## Development
+## Source and build
 
-[Contributing](CONTRIBUTING.md) · [Development plan](docs/MASTER.md) · [Technical reference](docs/TECHNICAL.md) · [Delivery](docs/DELIVERY.md)
+The complete native plugin implementation is in [`source/native/`](source/native), with data/localization generation, checks and packaging in [`tools/`](tools). The ASI checks the supported retail WHGame.dll SHA-256 `CF9F6DC384EDCF35C20647A912745DDB8ADB5BA65953E329C24E89DD9C4381AA` before enabling. The native action listener uses the original combat dodge path and the free backstep modifies only scoped animation and player movement requests. Normal collision and actual hit interruption remain engine-owned. No proprietary game files or bundled compiled binaries are stored in the repository.
+
+Requirements for building: Python 3, MSVC 2022 x64 Build Tools, a local supported game installation, and the [Ultimate ASI Loader v10.1.4 x64 ZIP](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/tag/v10.1.4). The packager verifies the loader DLL hash before including it. From the repository root in PowerShell, substitute your local paths:
+
+```powershell
+.\tools\Build-Release.ps1 -GameRoot '<game directory>' -LoaderArchive '<x64 loader zip>'
+```
+
+Use `-VcVars '<path to vcvars64.bat>'` if the default MSVC installation differs. The build runs C++ logic tests, compiles the ASI, derives the directional tuning and all localization patches from the installed game files, and creates the Main and Native archives in `output/production/release/`. A `-Diagnostics` build is available for development and does not create distributable archives.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and review.
 
 ## Credits
 

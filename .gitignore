@@ -55,3 +55,8 @@ secrets.json
 *.pem
 *.key
 **/local.settings.json
+
+# Local development records and publishing material
+/docs/
+/publishing/
+/development/
