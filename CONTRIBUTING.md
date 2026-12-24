@@ -14,6 +14,13 @@ python tools/check_tracked_artifacts.py
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
+For installer-only revisions, preserve the released gameplay payload and validate the actual Native ZIP using Vortex's XML stream preprocessing and the official FOMOD 5.0 schema (download separately from the schema location declared in ModuleConfig.xml):
+
+```powershell
+python tools/Package-Release.py --repack-native '<existing native zip>' '<new native zip>'
+.\tools\Test-Fomod.ps1 -Archive '<new native zip>' -Schema '<ModConfig5.0.xsd>'
+```
+
 Run the native build and C++ tests using the README instructions when relevant. Static checks do not establish gameplay or save compatibility: verify the actual game and mod-manager deployment for runtime or installer changes. Keep diagnostics disabled for distributable packages, preserve shared loaders and include their applicable license notices.
 
 Only commit editable source, reproducible build tools, relevant tests and verified public documentation. Local development notes, reference files, publishing drafts, game originals, logs, saves and generated packages belong outside Git. Do not commit credentials or third-party binaries without a reviewed and documented license exception.
