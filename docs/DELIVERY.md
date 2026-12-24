@@ -1,6 +1,6 @@
-# Delivery contract — {MOD_NAME}
+# Delivery contract — Manual Dodging
 
-**Game:** {GAME_NAME}. Record the actual delivery configuration as the mod is implemented. No build or game compatibility is assumed by this template.
+**Game:** Kingdom Come: Deliverance. Record the actual delivery configuration as the mod is implemented. No build or game compatibility is assumed by this template.
 
 ## Inputs and versions
 

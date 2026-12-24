@@ -1,6 +1,6 @@
-# Technical reference — {MOD_NAME}
+# Technical reference — Manual Dodging
 
-**Game:** {GAME_NAME}. This is a structure for verified decisions, not a statement that implementation exists.
+**Game:** Kingdom Come: Deliverance. This is a structure for verified decisions, not a statement that implementation exists.
 
 ## Architecture
 

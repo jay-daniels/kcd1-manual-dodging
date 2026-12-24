@@ -1,11 +1,9 @@
-# {MOD_NAME}
+# Manual Dodging
 
-<!-- MOD_TEMPLATE:UNINITIALIZED -->
+Deliberate directional dodging and free backsteps with equipment-dependent behavior.
 
-{MOD_SUMMARY}
-
-- **Game:** {GAME_NAME}
-- **Repository:** {MOD_SLUG}
+- **Game:** Kingdom Come: Deliverance
+- **Repository:** kcd1-manual-dodging
 
 ## Overview
 
@@ -22,11 +20,3 @@ See [delivery and installation](docs/DELIVERY.md) for verified package layouts, 
 - [Repository structure](docs/STRUCTURE.md): directory ownership and conventions.
 - [Technical reference](docs/TECHNICAL.md): stable architecture and integration details.
 - [Delivery contract](docs/DELIVERY.md): source-to-package workflow and release checks.
-
-For a newly created repository, initialize the placeholder metadata once:
-
-```sh
-python tools/init_mod.py --name "Example Mod" --game "Example Game" --slug example-mod --summary "A short factual description."
-```
-
-This does not create gameplay code, publish files or modify any other repository.
