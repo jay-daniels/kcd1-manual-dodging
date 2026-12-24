@@ -6,6 +6,7 @@
 
 | ID | Task | Plan / evidence | Depends on |
 |---|---|---|---|
+| MD-003 | Format manifest XML for readability | [Draft PR #2](https://github.com/jay-daniels/kcd1-manual-dodging/pull/2) · [EV-002](evidence/EV-002-manifest-formatting.md) | — |
 | MD-002 | Verify Vortex Main/Native deployment, loader detection, and actual standalone gameplay | [Delivery contract](DELIVERY.md) | — |
 
 ## Deferred
