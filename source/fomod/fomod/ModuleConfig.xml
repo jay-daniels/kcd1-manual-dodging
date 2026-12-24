@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Manual Dodging 1.0.0 - Native Plugin</moduleName>
+  <requiredInstallFiles>
+    <folder source="00 Core" destination="" priority="0" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="No ASI loader detected">
+      <visible operator="And">
+        <fileDependency file="Bin/Win64/dinput8.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/dsound.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/winmm.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/version.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/d3d9.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/d3d11.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/d3d12.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/dxgi.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/winhttp.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/xinput1_3.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/d3d10.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/wininet.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/xinput1_1.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/xinput1_2.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/xinput1_4.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/xinput9_1_0.dll" state="Missing" />
+        <fileDependency file="Bin/Win64/xinputuap.dll" state="Missing" />
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="ASI loader required" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="Include Ultimate ASI Loader v10.1.4 - Recommended">
+              <description>No supported loader proxy was detected. Manual Dodging requires a compatible ASI loader. Install the included x64 Ultimate ASI Loader and official MIT license.</description>
+              <files>
+                <folder source="10 Loader" destination="" priority="0" />
+              </files>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Use existing ASI loader">
+              <description>Choose only if you independently verified a compatible ASI loader is already present or will be installed separately. Without one the native mod cannot run.</description>
+              <files />
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Existing ASI loader / proxy detected">
+      <visible operator="Or">
+        <fileDependency file="Bin/Win64/dinput8.dll" state="Active" />
+        <fileDependency file="Bin/Win64/dinput8.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/dsound.dll" state="Active" />
+        <fileDependency file="Bin/Win64/dsound.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/winmm.dll" state="Active" />
+        <fileDependency file="Bin/Win64/winmm.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/version.dll" state="Active" />
+        <fileDependency file="Bin/Win64/version.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/d3d9.dll" state="Active" />
+        <fileDependency file="Bin/Win64/d3d9.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/d3d11.dll" state="Active" />
+        <fileDependency file="Bin/Win64/d3d11.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/d3d12.dll" state="Active" />
+        <fileDependency file="Bin/Win64/d3d12.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/dxgi.dll" state="Active" />
+        <fileDependency file="Bin/Win64/dxgi.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/winhttp.dll" state="Active" />
+        <fileDependency file="Bin/Win64/winhttp.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/xinput1_3.dll" state="Active" />
+        <fileDependency file="Bin/Win64/d3d10.dll" state="Active" />
+        <fileDependency file="Bin/Win64/wininet.dll" state="Active" />
+        <fileDependency file="Bin/Win64/xinput1_1.dll" state="Active" />
+        <fileDependency file="Bin/Win64/xinput1_2.dll" state="Active" />
+        <fileDependency file="Bin/Win64/xinput1_4.dll" state="Active" />
+        <fileDependency file="Bin/Win64/xinput9_1_0.dll" state="Active" />
+        <fileDependency file="Bin/Win64/xinputuap.dll" state="Active" />
+        <fileDependency file="Bin/Win64/xinput1_3.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/d3d10.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/wininet.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/xinput1_1.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/xinput1_2.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/xinput1_4.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/xinput9_1_0.dll" state="Inactive" />
+        <fileDependency file="Bin/Win64/xinputuap.dll" state="Inactive" />
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="ASI loader required" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="Use existing ASI loader - Recommended">
+              <description>A possible loader/proxy already exists in Bin/Win64. Reuse a compatible loader; do not install another copy. If the detected proxy is unrelated, verify the files before choosing the other option.</description>
+              <files />
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Include Ultimate ASI Loader v10.1.4">
+              <description>Only select this if the detected proxy is NOT an ASI loader, and dinput8.dll is free. Never overwrite another proxy DLL.</description>
+              <files>
+                <folder source="10 Loader" destination="" priority="0" />
+              </files>
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

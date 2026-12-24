@@ -1,0 +1,20 @@
+MANUAL DODGING 1.0.0 - INSTALLATION
+
+Requires Kingdom Come: Deliverance 1.9.8 for Windows x64 (Steam) and a compatible ASI loader. Both ZIPs are required. The native plugin verifies WHGame.dll SHA-256 CF9F6DC384EDCF35C20647A912745DDB8ADB5BA65953E329C24E89DD9C4381AA and remains disabled on unsupported builds.
+
+VORTEX
+1. Close the game. Remove the old Manual Dodge experimental prototype, if present.
+2. Install Manual_Dodging_1.0.0.zip as an ordinary KCD1 mod.
+3. Install Manual_Dodging_1.0.0_Native.zip as an Engine Injector. When a compatible ASI loader is already installed, choose reuse; otherwise include Ultimate ASI Loader. Check Bin/Win64 first; a proxy DLL does not always contain an ASI loader. Never overwrite another proxy DLL.
+4. Enable and Apply/Deploy both packages. If mod_order.txt exists, check the exact main mod folder entry. Launch via Steam.
+
+MANUAL INSTALL
+Extract the contents of the Main archive into Mods/manualdodging. Copy the contents of 00 Core from the Native ZIP to the game root. Only if you do not already have a compatible loader, copy the contents of 10 Loader to the game root. Keep the official MIT license alongside dinput8.dll. Add manualdodging to mod_order.txt if one is in use.
+
+UNINSTALL
+Remove both packages. If installing manually, remove Mods/manualdodging and Bin/Win64/manual_dodging.asi. Do not remove a shared loader another mod needs. Remove only the matching line in mod_order.txt if present. For prototype migration remove the old FasterCombatManualDodge folder and FasterCombat_DodgePrototype.asi; leave Faster Combat itself untouched.
+
+CONTROLS
+Hold left/right and press Jump to perform the native timed dodge. Back + Jump attempts a native timed dodge first, otherwise does a free backstep. Normal backstep has no added immunity and can be interrupted by native hits. Block and dodge are mutually exclusive. One-handed free offhand gives the widest timing window and longest backstep, longsword is intermediate, and shield/polearm gives a tighter window and shorter backstep.
+
+Credits: Ultimate ASI Loader by ThirteenAG, https://github.com/ThirteenAG/Ultimate-ASI-Loader (official MIT license included with the optional loader).

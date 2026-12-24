@@ -1,0 +1,23 @@
+[b][color=#ffd966][size=5]Manual Dodging[/size][/color][/b]
+
+Take deliberate control of dodging in Kingdom Come: Deliverance. Instead of accidentally dodging while changing movement direction, hold a direction and press Jump when you intend to dodge. Step back to create space even outside the native dodge window.
+
+[b][size=4]Features[/size][/b]
+[list][*]Hold Left or Right and press Jump to perform the native timed dodge.
+[*]Hold Back and press Jump to evade an incoming strike if the timing is right, or take an animated backstep to create distance.
+[*]A weapon in one hand with a free offhand gives the widest dodge window and longest backstep. Longswords are intermediate; shields and polearms give shorter, more demanding dodges.
+[*]Blocking and dodging are mutually exclusive. Free backsteps do not grant additional invulnerability and can be interrupted by actual hits.
+[*]Improved rear-dodge alignment, and an updated Dodger perk description in all 14 supported languages.
+[/list]
+[b][size=4]Requirements and installation[/size][/b]
+Both Main and Native downloads are required. The Native installer offers the optional Ultimate ASI Loader; reuse your existing compatible loader if you already have one. Never install a second proxy DLL just for this mod.
+
+Supports the Windows x64 Steam 1.9.8 build. For unsupported native builds the plugin stays disabled. Install the Main download as a normal KCD1 mod and Native as an Engine Injector. Apply/Deploy both in Vortex, then start the game through Steam.
+
+[b][size=4]Compatibility[/size][/b]
+Manual Dodging is a standalone mod. It was developed and tested alongside Faster Combat. Mods changing the same rear dodge actions, the Dodger description or the same native input/animation hooks may conflict.
+
+[b]Source code:[/b] [url=https://github.com/jay-daniels/kcd1-manual-dodging]GitHub[/url]. The complete native plugin source and reproducible build instructions are available for inspection.
+
+[b][size=4]Credits[/size][/b]
+Thanks to ThirteenAG for [url=https://github.com/ThirteenAG/Ultimate-ASI-Loader]Ultimate ASI Loader[/url]. The official MIT license is included with the optional loader.

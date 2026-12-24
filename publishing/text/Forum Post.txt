@@ -1,0 +1,19 @@
+[b][color=#ffd966][size=5]Manual Dodging - Version 1.0.0[/size][/color][/b]
+
+Manual Dodging is now a standalone mod! You can deliberately dodge using a movement direction and Jump, and use a free backstep to gain distance without relying on the timed dodge window.
+
+[b][size=4]Features[/size][/b]
+[list][*]Direction + Jump for timed side dodges and timed or free backward dodges.
+[*]Equipment-dependent dodge windows and backstep distances.
+[*]Mutually exclusive blocking and dodging, without added invulnerability for free backsteps.
+[*]Updated Dodger perk description in all 14 game languages.
+[/list]Both Main and Native files are required. If you already have a compatible ASI loader, select reuse in the Native installer.
+
+[b][color=#e06666][size=3]If installing via Vortex doesn't work:[/size][/color][/b]
+1. Check mod_order.txt inside the Kingdom Come Deliverance/Mods folder. Either remove the file or ensure every active mod folder is listed correctly.
+2. Hit Apply in Vortex so both packages are deployed. The Native download must use the Engine Injector mod type.
+3. Run the game through Steam so your Steam launch parameters remain active.
+
+[b]Source code:[/b] [url=https://github.com/jay-daniels/kcd1-manual-dodging]GitHub[/url]. The complete native plugin source and reproducible build instructions are available for inspection.
+
+Thank you for trying the mod and sharing your feedback!

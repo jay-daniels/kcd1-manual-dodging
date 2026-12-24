@@ -1,12 +1,12 @@
-# Development plan
+# Manual Dodging — Development plan
 
-**Status:** Standalone template verified and approved for integration. The initial project setup replaces this template-specific plan.
+**Status:** 1.0.0 source imported as a standalone release candidate. Prototype gameplay accepted; full standalone source build and static packaging verified and approved for integration. Final standalone installation test pending.
 
 ## Active work
 
 | ID | Task | Plan / evidence | Depends on |
 |---|---|---|---|
-
+| MD-002 | Verify Vortex Main/Native deployment, loader detection, and actual standalone gameplay | [Delivery contract](DELIVERY.md) | — |
 
 ## Deferred
 
@@ -18,6 +18,7 @@ None.
 
 ## Completed
 
-| ID | Task | Evidence / review | Result |
-|---|---|---|---|
-| TEMPLATE-004 | Convert to a single-mod repository structure | [PR #5](https://github.com/jay-daniels/template-mods-repo/pull/5) · [EV-004](evidence/EV-004-single-mod-template.md) | Checks passed; maintainer approved. |
+| ID | Task | Result |
+|---|---|---|
+| MD-000 | Implement deliberate directional dodge, free backstep, equipment-specific behavior, guard recovery and input exclusivity | Prototype P13 accepted; static and engine-runtime evidence summarized in EV-001. |
+| MD-001 | Complete standalone source import and verify package | [PR #1](https://github.com/jay-daniels/kcd1-manual-dodging/pull/1) · [EV-001](evidence/EV-001-source-import.md): verified, maintainer approved import. |
