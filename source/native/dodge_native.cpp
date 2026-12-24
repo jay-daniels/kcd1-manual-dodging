@@ -13,6 +13,7 @@
 #include "backstep_animation.h"
 #include "dodge_timing.h"
 #include "backstep_motion.h"
+#include "dodge_stamina.h"
 #pragma comment(lib, "bcrypt.lib")
 namespace {
 using namespace manualdodging;
@@ -39,6 +40,9 @@ struct Build final {
     static constexpr std::uintptr_t perfectBlockAction=0x21B33E0;
     static constexpr std::uintptr_t attackTable=0x21AECA8, syncAttackTable=0x21AD970;
     static constexpr std::uintptr_t attackWindow=0x5CE2D8, syncAttackWindow=0xF49A94;
+    // CSoul accessor and state setter are the original game functions.
+    // State 1 is stamina; the setter clamps it and resets native regen on decrease.
+    static constexpr std::uintptr_t soulGetter=0x33B518, soulTable=0x2228260, setSoulState=0x229CD0;
     static constexpr std::uintptr_t gameSlot=0x29D1750, entitySystemSlot=0x29D1760;
     static constexpr std::uintptr_t entitySystemTable=0x2796808, entityLookup=0x378490, entityTable=0x21A54C8;
     static constexpr std::uintptr_t clientId=0x306470, entityPhysics=0x36FA40;
@@ -349,6 +353,65 @@ unsigned localEntityId() noexcept {
     using ClientId=unsigned(__fastcall*)(void*);
     return reinterpret_cast<ClientId>(base()+Build::clientId)(reinterpret_cast<void*>(framework));
 }
+// Local-player-only stamina access: resolve the current entity on every request.
+struct StaminaSnapshot final {
+    unsigned entityId{};
+    std::uintptr_t soul{};
+    float value{};
+    bool valid() const noexcept {return entityId&&soul&&validStamina(value);}
+};
+std::uintptr_t nativeMethod(std::uintptr_t object,std::size_t slot) noexcept {
+    const auto table=read<std::uintptr_t>(object);
+    const auto fn=read<std::uintptr_t>(table?table+slot*sizeof(void*):0);
+    return fn>=base()+0x1000&&fn<base()+0x2186000?fn:0;
+}
+StaminaSnapshot currentStamina() noexcept {
+    if(!ownerThread()||!foreground())return {};
+    const auto id=localEntityId();
+    if(!id)return {};
+    const auto gameObject=read<std::uintptr_t>(base()+Build::gameSlot);
+    const auto frameworkMethod=nativeMethod(gameObject,15);
+    if(!frameworkMethod)return {};
+    using GetObject=void*(__fastcall*)(void*);
+    const auto framework=reinterpret_cast<std::uintptr_t>(reinterpret_cast<GetObject>(frameworkMethod)(reinterpret_cast<void*>(gameObject)));
+    const auto actorSystemMethod=nativeMethod(framework,25);
+    if(!actorSystemMethod)return {};
+    const auto actorSystem=reinterpret_cast<std::uintptr_t>(reinterpret_cast<GetObject>(actorSystemMethod)(reinterpret_cast<void*>(framework)));
+    if(!nativeMethod(actorSystem,3))return {};
+    constexpr unsigned char getterSig[]={0x40,0x53,0x48,0x83,0xEC,0x20,0x48,0x8B,0x0D};
+    constexpr unsigned char setterSig[]={0x48,0x8B,0xC4,0x48,0x89,0x58,0x08,0x57,0x48,0x83,0xEC,0x60};
+    if(!exactBytes(base()+Build::soulGetter,getterSig,sizeof(getterSig))
+       ||!exactBytes(base()+Build::setSoulState,setterSig,sizeof(setterSig)))return {};
+    using GetSoul=void*(__fastcall*)(void*,unsigned);
+    const auto soul=reinterpret_cast<std::uintptr_t>(reinterpret_cast<GetSoul>(base()+Build::soulGetter)(nullptr,id));
+    if(!soul||read<std::uintptr_t>(soul)!=base()+Build::soulTable)return {};
+    float value{};
+    // Original CSoul::GetState reads state 1 from this field. Never mutate it directly.
+    if(!readExact(soul+0x508,&value,sizeof(value))||!validStamina(value))return {};
+    return {id,soul,value};
+}
+bool chargeDodge(const StaminaSnapshot& before,DodgeKind kind) noexcept {
+    if(!before.valid())return false;
+    const auto now=currentStamina();
+    if(!now.valid()||now.entityId!=before.entityId||now.soul!=before.soul)return false;
+    const auto amount=remainingDodgeCost(kind,before.value,now.value);
+    const auto target=now.value-amount;
+    float actual=now.value;
+    if(amount>0.f){
+        using SetState=float(__fastcall*)(void*,int,float);
+        actual=reinterpret_cast<SetState>(base()+Build::setSoulState)(reinterpret_cast<void*>(now.soul),1,target);
+    }
+#ifdef MANUAL_DODGING_STAMINA_DIAGNOSTICS
+    static std::atomic_uint lines{0};
+    if(lines.fetch_add(1,std::memory_order_relaxed)<128){
+        char line[180]{};
+        std::snprintf(line,sizeof(line),"ManualDodging stamina %s before=%.2f nativeAfter=%.2f requested=%.2f resulting=%.2f",
+            kind==DodgeKind::FreeBackstep?"free backstep":"perfect dodge",before.value,now.value,amount,actual);
+        log(line);
+    }
+#endif
+    return validStamina(actual)&&actual<=target+.01f;
+}
 void prepareFreeMotion(std::uintptr_t actor,int right,int left,const BackstepAnimation& clip) noexcept {
     resetFreeMotion();
     const float distance=backstepTargetDistance(right,left);
@@ -432,6 +495,11 @@ bool startFreeBackstep(void* self) noexcept {
     int guardType=-1,stance=-1,zone=-1;
     if(!state||!readExact(state+0xBE0,&guardType,sizeof(guardType))||guardType!=0){backLog("ManualDodging backstep rejected: not main guard");return false;}
     if(!idleGuard(actor))return false;
+    const auto stamina=currentStamina();
+    if(!stamina.valid()||!canAffordDodge(DodgeKind::FreeBackstep,stamina.value)){
+        backLog("ManualDodging free backstep rejected: insufficient stamina or unavailable soul");
+        return false;
+    }
     // The original actor virtual +68 (0x4936C0) returns state+0xBEC.
     // +0xBF0 is RequestedGuardZoneId and normally -1 after a request resolves.
     if(!readExact(state+0xBE8,&stance,sizeof(stance))||!readExact(state+0xBEC,&zone,sizeof(zone)))return false;
@@ -456,6 +524,11 @@ bool startFreeBackstep(void* self) noexcept {
     animationScope=nullptr;
     if(animationHookReady.load()&&(!scope.consumed||!scope.accepted)){
         backLog(scope.consumed?"ManualDodging animation request declined by engine":"ManualDodging restart hook not reached");resetFreeMotion();return false;
+    }
+    // The animation was accepted. This is the single cost transaction for a free backstep.
+    if(!chargeDodge(stamina,DodgeKind::FreeBackstep)){
+        backLog("ManualDodging stamina transaction unavailable; free motion cancelled");
+        resetFreeMotion();return false;
     }
     backstepPlayback.start(actor,GetTickCount64(),clip);
     prepareFreeMotion(actor,right,left,clip);
@@ -522,6 +595,10 @@ void __fastcall hookedAction(void* self,const void* actionId,int mode,float valu
         // Do not suppress the stock moveback callback because an additional
         // prototype-only actor check fails. Engine owns the reactive action.
         if(!nativeId)return;
+        const auto stamina=currentStamina();
+        if(stamina.valid()&&!canAffordDodge(DodgeKind::PerfectDodge,stamina.value)){
+            context.router.cancelPendingReactive();return;
+        }
         const auto priorAction=actor?primaryAction(actor):0;
         AdmissionScope scope{reinterpret_cast<void*>(actor),false};
         admissionScope=&scope;
@@ -529,14 +606,20 @@ void __fastcall hookedAction(void* self,const void* actionId,int mode,float valu
         admissionScope=nullptr;
         if(scope.accepted){
             const auto admitted=primaryAction(actor);
-            if(admitted&&admitted!=priorAction&&read<std::uintptr_t>(admitted)==base()+Build::perfectBlockAction)context.nativeDodge.start(actor,admitted);
+            if(admitted&&admitted!=priorAction&&read<std::uintptr_t>(admitted)==base()+Build::perfectBlockAction){
+                context.nativeDodge.start(actor,admitted);
+                chargeDodge(stamina,DodgeKind::PerfectDodge);
+            }
             resetFreeMotion();backLog("ManualDodging native timed back dodge accepted");return;
         }
         if(!actor||combatActor(self)!=actor||activeOpponent(self)!=target){backLog("ManualDodging backstep rejected: actor/target changed");return;}
         const auto action=primaryAction(actor);
         // KCD1 routes native Dodge through C_CombatActorActionPerfectBlock.
         // Never start a second animation if the original just selected one.
-        if(action&&action!=priorAction&&read<std::uintptr_t>(action)==base()+Build::perfectBlockAction){context.nativeDodge.start(actor,action);resetFreeMotion();backLog("ManualDodging native timed back dodge accepted (primary action)");return;}
+        if(action&&action!=priorAction&&read<std::uintptr_t>(action)==base()+Build::perfectBlockAction){
+            context.nativeDodge.start(actor,action);chargeDodge(stamina,DodgeKind::PerfectDodge);
+            resetFreeMotion();backLog("ManualDodging native timed back dodge accepted (primary action)");return;
+        }
         if(!startFreeBackstep(self))backLog("ManualDodging free backstep not started");
         return;
     }
@@ -547,11 +630,17 @@ void __fastcall hookedAction(void* self,const void* actionId,int mode,float valu
             // ActionId. Native timing, trigger checks and ownership are unchanged.
             const auto nativeMode=result.reactiveEdge==Edge::Press?1:2;
             if(nativeMode==1&&(nativePlaying||freePlaying)){context.router.cancelPendingReactive();return;}
+            const auto stamina=nativeMode==1?currentStamina():StaminaSnapshot{};
+            if(nativeMode==1&&stamina.valid()&&!canAffordDodge(DodgeKind::PerfectDodge,stamina.value)){
+                context.router.cancelPendingReactive();return;
+            }
             original(self,nativeId,nativeMode,nativeMode==1?1.0f:0.0f);
             if(nativeMode==1&&actor){
                 const auto admitted=primaryAction(actor);
                 if(admitted&&admitted!=primary&&read<std::uintptr_t>(admitted)==base()+Build::perfectBlockAction){
-                    context.nativeDodge.start(actor,admitted);backLog("ManualDodging native timed lateral dodge accepted");
+                    context.nativeDodge.start(actor,admitted);
+                    chargeDodge(stamina,DodgeKind::PerfectDodge);
+                    backLog("ManualDodging native timed lateral dodge accepted");
                 }
             }
             if constexpr(diagnostics) if(actionLogLines.load(std::memory_order_relaxed)<512)
