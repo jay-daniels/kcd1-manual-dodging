@@ -17,5 +17,7 @@ Supports the Windows x64 Steam 1.9.8 build. For unsupported native builds the pl
 [b][size=4]Compatibility[/size][/b]
 Manual Dodging is a standalone mod. It was developed and tested alongside Faster Combat. Mods changing the same rear dodge actions, the Dodger description or the same native input/animation hooks may conflict.
 
+[b]Source code:[/b] [url=https://github.com/jay-daniels/kcd1-manual-dodging]GitHub[/url]. The complete native plugin source and reproducible build instructions are available for inspection.
+
 [b][size=4]Credits[/size][/b]
 Thanks to ThirteenAG for [url=https://github.com/ThirteenAG/Ultimate-ASI-Loader]Ultimate ASI Loader[/url]. The official MIT license is included with the optional loader.

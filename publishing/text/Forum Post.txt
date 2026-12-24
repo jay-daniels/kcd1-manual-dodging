@@ -14,4 +14,6 @@ Manual Dodging is now a standalone mod! You can deliberately dodge using a movem
 2. Hit Apply in Vortex so both packages are deployed. The Native download must use the Engine Injector mod type.
 3. Run the game through Steam so your Steam launch parameters remain active.
 
+[b]Source code:[/b] [url=https://github.com/jay-daniels/kcd1-manual-dodging]GitHub[/url]. The complete native plugin source and reproducible build instructions are available for inspection.
+
 Thank you for trying the mod and sharing your feedback!

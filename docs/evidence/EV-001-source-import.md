@@ -40,4 +40,4 @@ Prototype gameplay accepted; final standalone Vortex deployment, loader discover
 
 ## 7. Closure
 
-See [development plan](../MASTER.md).
+See [development plan](../MASTER.md). Maintainer approved source import and integration on 24 December 2026; final standalone installation and gameplay verification remain pending.
