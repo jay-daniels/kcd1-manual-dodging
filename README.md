@@ -1,22 +1,25 @@
-# Manual Dodging
+# Manual Dodging — Kingdom Come: Deliverance
 
 Deliberate directional dodging and free backsteps with equipment-dependent behavior.
 
-- **Game:** Kingdom Come: Deliverance
-- **Repository:** kcd1-manual-dodging
+## Features
 
-## Overview
+- Hold a direction and press Jump to dodge at the native reactive timing.
+- Back + Jump attempts a timed dodge first; outside that window it performs a free animated backstep with normal collision and no added invulnerability.
+- Equipment-specific dodge windows, backstep distances and playback speed.
+- Mutually exclusive blocking and dodging; full free-backstep playback before repeating.
+- Improved rear-dodge alignment and synchronization; updated Dodger perk description in all 14 game languages.
 
-Describe the mod's purpose, supported game versions, core features and limitations here. Keep this page useful to players and contributors; do not duplicate development progress or experimental notes.
+## Requirements and installation
 
-## Installation and compatibility
+Supports the verified Windows x64 Steam KCD1 1.9.8 build. Both Main and Native downloads are required; the Native installer offers the optional Ultimate ASI Loader and can reuse an existing compatible loader. See [installation](source/INSTALLATION.txt) and the [delivery contract](docs/DELIVERY.md).
 
-See [delivery and installation](docs/DELIVERY.md) for verified package layouts, dependencies, supported versions and installation instructions. No installable release is implied by the existence of this repository.
+Manual Dodging is independent of Faster Combat. Gameplay was tested alongside Faster Combat; other mods overriding the same native hooks, rear dodge data or perk text may conflict. A full standalone installation/runtime retest is pending for the 1.0.0 candidate.
 
 ## Development
 
-- [Contributing](CONTRIBUTING.md): workflow and quality standards.
-- [Development plan](docs/MASTER.md): current tasks, review links and tested results.
-- [Repository structure](docs/STRUCTURE.md): directory ownership and conventions.
-- [Technical reference](docs/TECHNICAL.md): stable architecture and integration details.
-- [Delivery contract](docs/DELIVERY.md): source-to-package workflow and release checks.
+[Contributing](CONTRIBUTING.md) · [Development plan](docs/MASTER.md) · [Technical reference](docs/TECHNICAL.md) · [Delivery](docs/DELIVERY.md)
+
+## Credits
+
+[Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) by ThirteenAG. Its [official MIT license](source/third_party/Ultimate_ASI_Loader_LICENSE.txt) is included in the optional loader package.

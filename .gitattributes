@@ -3,3 +3,5 @@
 *.yml text eol=lf
 *.py text eol=lf
 *.ps1 text eol=crlf
+
+source/third_party/Ultimate_ASI_Loader_LICENSE.txt -text

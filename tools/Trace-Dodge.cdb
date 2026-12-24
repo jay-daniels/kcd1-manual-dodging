@@ -1,0 +1,11 @@
+$$ Development-only: exact WHGame.dll version checked by Trace-Dodge.ps1.
+$$ Hardware execution breakpoints, no process memory or executable code writes.
+.echo === WHGame moveback diagnostic ===
+lm m WHGame
+ba0 e1 WHGame+0x5B8E74 ".if ((@r9 & 0xffffffff) == 1) { .printf \"BACK_PRESS tid=%x wrapper=%p\n\", @$tid, @rcx }; gc"
+ba1 e1 WHGame+0x5B91C4 ".printf \"SELECT_CALL tid=%x actor=%p token=%x\n\", @$tid, @rcx, @r9; gc"
+ba2 e1 WHGame+0x5B91C9 ".printf \"SELECT_RETURN tid=%x ref=%p flag=%x\n\", @$tid, poi(@rbp+0x77), by(@rbp+0x67); gc"
+ba3 e1 WHGame+0x5B91DB ".printf \"SELECT_SUCCESS tid=%x input=%p\n\", @$tid, @rcx; gc"
+bl
+.echo === Trace active. Break, bc *, qd to detach. ===
+g

@@ -1,0 +1,7 @@
+1.0.0
+Manual directional dodging using movement direction + Jump.
+Free animated backsteps outside the reactive dodge window with normal collision and no added invulnerability.
+Equipment-dependent dodge windows, backstep distances and playback speed.
+Mutually exclusive blocking and dodging; full backstep playback before repeating.
+Improved native rear-dodge alignment and synchronization.
+Updated Dodger perk description in all 14 supported languages.
