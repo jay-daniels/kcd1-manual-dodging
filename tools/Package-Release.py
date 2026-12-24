@@ -38,8 +38,10 @@ def verify_fomod(config, files):
     plugins = group.findall('plugins/plugin')
     assert len(plugins) == 2 and all(p.find('files') is not None for p in plugins)
     assert all(p.find('typeDescriptor/type').get('name') == 'Optional' for p in plugins)
-    assert plugins[0].find('files/folder') is None
-    assert plugins[1].find('files/folder').get('source') == '10 Loader'
+    assert plugins[0].get('name') == 'Include Ultimate ASI Loader v10.1.4'
+    assert plugins[0].find('files/folder').get('source') == '10 Loader'
+    assert plugins[1].get('name') == 'Use existing compatible ASI loader'
+    assert plugins[1].find('files/folder') is None
     assert root.find('requiredInstallFiles/folder').get('source') == '00 Core'
     assert not list(root.iter('fileDependency'))
     for folder in root.iter('folder'):

@@ -9,18 +9,18 @@
       <optionalFileGroups order="Explicit">
         <group name="Choose your ASI loader" type="SelectExactlyOne">
           <plugins order="Explicit">
-            <plugin name="Use existing compatible ASI loader">
-              <description>Recommended if you already have a compatible ASI loader installed in the game's Bin/Win64 directory. Vortex cannot reliably detect root-level proxy DLLs. Verify your existing loader before choosing this option. Do not install a second copy.</description>
-              <files />
+            <plugin name="Include Ultimate ASI Loader v10.1.4">
+              <description>Choose this if you do not have a compatible ASI loader. Manual Dodging requires one. Includes the x64 Ultimate ASI Loader and official MIT license. Vortex cannot reliably detect root-level proxy DLLs. Check the game's Bin/Win64 directory first; never overwrite another proxy DLL.</description>
+              <files>
+                <folder source="10 Loader" destination="" priority="0" />
+              </files>
               <typeDescriptor>
                 <type name="Optional" />
               </typeDescriptor>
             </plugin>
-            <plugin name="Include Ultimate ASI Loader v10.1.4">
-              <description>Required if you do not already have a compatible ASI loader. Includes the x64 loader and official MIT license. Check Bin/Win64 first: a proxy DLL is not necessarily an ASI loader. Never overwrite another proxy DLL.</description>
-              <files>
-                <folder source="10 Loader" destination="" priority="0" />
-              </files>
+            <plugin name="Use existing compatible ASI loader">
+              <description>Choose this if you have verified that a compatible ASI loader is already installed in the game's Bin/Win64 directory. A proxy DLL alone does not prove that an ASI loader is installed. Do not install a second copy.</description>
+              <files />
               <typeDescriptor>
                 <type name="Optional" />
               </typeDescriptor>
