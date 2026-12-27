@@ -14,10 +14,10 @@ python tools/check_tracked_artifacts.py
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-For installer-only revisions, preserve the released gameplay payload and validate the actual Native ZIP using Vortex's XML stream preprocessing and the official FOMOD 5.0 schema (download separately from the schema location declared in ModuleConfig.xml):
+For native-only revisions, keep the released Main payload separately and validate the actual Native ZIP using Vortex's XML stream preprocessing and the official FOMOD 5.0 schema (download separately from the schema location declared in ModuleConfig.xml):
 
 ```powershell
-python tools/Package-Release.py --repack-native '<existing native zip>' '<new native zip>'
+python tools/Package-Release.py --repack-native '<existing native zip>' '<new native zip>' --native-binary '<newly compiled ASI>'
 .\tools\Test-Fomod.ps1 -Archive '<new native zip>' -Schema '<ModConfig5.0.xsd>'
 ```
 

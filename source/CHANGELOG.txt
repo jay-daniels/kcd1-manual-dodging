@@ -1,3 +1,7 @@
+1.0.1 (Native only)
+Optional 12 stamina cost on successful free backsteps (recommended); perfect dodges have no additional stamina charge.
+Main 1.0.0 gameplay data and localization remain unchanged.
+
 1.0.0
 Manual directional dodging using movement direction + Jump.
 Free animated backsteps outside the reactive dodge window with normal collision and no added invulnerability.

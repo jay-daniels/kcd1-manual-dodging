@@ -2,6 +2,8 @@
 #include "../source/native/backstep_animation.h"
 #include "../source/native/dodge_timing.h"
 #include "../source/native/backstep_motion.h"
+#include "../source/native/dodge_stamina.h"
+#include <limits>
 #include <cstring>
 #include <cassert>
 #include <cstdio>
@@ -106,5 +108,19 @@ int main() {
     assert(adjustedDodgeWindow(0.325f,0.5f,7,4,4)==0.36f);
     assert(adjustedDodgeWindow(0.325f,0.5f,4,1,12)==0.325f);
     assert(adjustedDodgeWindow(0.0f,0.5f,6,1,12)==0.0f);
-    std::puts("PASS: lateral intent, no accidental dodge, edge/release, ambiguity, inactive/reset, back pass-through");
+    assert(dodgeCost(DodgeKind::FreeBackstep)==12.f&&dodgeCost(DodgeKind::PerfectDodge)==0.f);
+    assert(!canAffordDodge(DodgeKind::FreeBackstep,11.99f));
+    assert(canAffordDodge(DodgeKind::FreeBackstep,12.f));
+    assert(canAffordDodge(DodgeKind::PerfectDodge,0.f));
+    assert(canAffordDodge(DodgeKind::FreeBackstep,0.f,false));
+    assert(!validStamina(std::numeric_limits<float>::quiet_NaN()));
+    assert(!canAffordDodge(DodgeKind::FreeBackstep,std::numeric_limits<float>::quiet_NaN()));
+    assert(canAffordDodge(DodgeKind::FreeBackstep,std::numeric_limits<float>::quiet_NaN(),false));
+    assert(canAffordDodge(DodgeKind::PerfectDodge,std::numeric_limits<float>::quiet_NaN()));
+    assert(remainingDodgeCost(DodgeKind::FreeBackstep,110.f,110.f)==12.f);
+    assert(remainingDodgeCost(DodgeKind::FreeBackstep,110.f,110.f,false)==0.f);
+    assert(remainingDodgeCost(DodgeKind::PerfectDodge,110.f,110.f)==0.f);
+    assert(remainingDodgeCost(DodgeKind::PerfectDodge,110.f,108.f)==0.f);
+    assert(remainingDodgeCost(DodgeKind::FreeBackstep,12.f,4.f)==4.f);
+    std::puts("PASS: input routing, timing, movement, stamina affordability and native-cost accounting");
 }
